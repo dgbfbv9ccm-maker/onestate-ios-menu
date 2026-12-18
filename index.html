@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneState Mod Menu</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080b10;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+.menu {
+  max-width: 420px;
+  margin: 50px auto;
+  background: #111820;
+  border: 1px solid #293542;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 15px 50px #000;
+}
+h1 { font-size: 25px; }
+.sub { color: #8998a8; font-size: 12px; }
+.tab {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0;
+}
+button {
+  background: #202b37;
+  border: 1px solid #354454;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tab button { flex: 1; }
+.tab button.active {
+  background: #087c50;
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #293542;
+}
+.switch {
+  accent-color: #00d58a;
+  width: 21px;
+  height: 21px;
+}
+.hidden { display: none; }
+#float {
+  position: fixed;
+  right: 20px;
+  bottom: 25px;
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  background: #00a66b;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+
+<div class="menu" id="menu">
+  <h1>ONESTATE MOD</h1>
+  <div class="sub">CUSTOM EDITION · iOS</div>
+
+  <div class="tab">
+    <button class="active" onclick="showTab('main',this)">MAIN</button>
+    <button onclick="showTab('premium',this)">PREMIUM</button>
+    <button onclick="showTab('diamond',this)">DIAMOND</button>
+  </div>
+
+  <div id="main">
+    <div class="item">Gangwar Reminder
+      <input class="switch" type="checkbox">
+    </div>
+    <div class="item">Voice Settings
+      <input class="switch" type="checkbox">
+    </div>
+    <div class="item">Freecam Demo
+      <input class="switch" type="checkbox">
+    </div>
+  </div>
+
+  <div id="premium" class="hidden">
+    <div class="item">ESP Demo
+      <input class="switch" type="checkbox">
+    </div>
+    <div class="item">Camera Demo
+      <input class="switch" type="checkbox">
+    </div>
+  </div>
+
+  <div id="diamond" class="hidden">
+    <div class="item">Diamond Theme
+      <input class="switch" type="checkbox">
+    </div>
+    <div class="item">Player UI Demo
+      <input class="switch" type="checkbox">
+    </div>
+  </div>
+</div>
+
+<button id="float" onclick="
+document.getElementById('menu').classList.toggle('hidden')
+">☰</button>
+
+<script>
+function showTab(id,btn) {
+  ['main','premium','diamond'].forEach(x =>
+    document.getElementById(x).classList.add('hidden')
+  );
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tab button').forEach(b =>
+    b.classList.remove('active')
+  );
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
